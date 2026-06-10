@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ananta Abimanyu — Marketing Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --gold:#C9963A;--gold-light:#F2D89A;--gold-pale:#FBF5E8;
+    --dark:#1A1A18;--mid:#2E2E2B;--cream:#F8F4EE;
+    --muted:#888780;--border:rgba(0,0,0,0.08);--white:#ffffff;
+  }
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh;}
+
+  /* NAV */
+  nav{padding:1.25rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid var(--border);background:var(--cream);position:sticky;top:0;z-index:100;}
+  .nav-name{font-family:'Playfair Display',serif;font-size:18px;color:var(--dark);}
+  .nav-name span{color:var(--gold);}
+  .nav-links{display:flex;gap:1.5rem;}
+  .nav-links a{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:0.5px;}
+  .nav-links a:hover{color:var(--gold);}
+
+  /* HERO */
+  .hero{padding:4rem 2.5rem 3rem;max-width:860px;margin:0 auto;}
+  .hero-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+  .hero-title{font-family:'Playfair Display',serif;font-size:42px;line-height:1.1;color:var(--dark);margin-bottom:1rem;}
+  .hero-sub{font-size:14px;color:var(--muted);max-width:480px;line-height:1.8;font-weight:300;}
+  .hero-bar{display:flex;gap:2rem;margin-top:2rem;padding-top:2rem;border-top:0.5px solid var(--border);}
+  .hero-stat-num{font-family:'Playfair Display',serif;font-size:24px;color:var(--gold);}
+  .hero-stat-label{font-size:11px;color:var(--muted);margin-top:2px;}
+
+  /* FILTER BAR */
+  .filter-bar{padding:0 2.5rem 1.5rem;max-width:860px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;}
+  .filter-btn{font-size:11px;padding:6px 14px;border:0.5px solid var(--border);border-radius:20px;background:var(--white);color:var(--dark);cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;}
+  .filter-btn.active,.filter-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+
+  /* DRIVE CONNECT BANNER */
+  .connect-banner{margin:0 2.5rem 2rem;max-width:860px;margin-left:auto;margin-right:auto;background:var(--gold-pale);border:0.5px solid var(--gold-light);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+  .connect-banner.hidden{display:none;}
+  .connect-info{display:flex;align-items:center;gap:12px;}
+  .connect-icon{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .connect-icon svg{width:18px;height:18px;fill:#fff;}
+  .connect-text p{font-size:13px;font-weight:500;color:var(--dark);}
+  .connect-text span{font-size:11px;color:var(--muted);}
+  .connect-btn{font-size:12px;padding:8px 18px;background:var(--gold);color:#fff;border:none;border-radius:20px;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;}
+  .connect-btn:hover{background:#b5842e;}
+
+  /* GRID */
+  .grid-section{padding:0 2.5rem;max-width:860px;margin:0 auto;}
+  .grid-section-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:2.5rem;}
+
+  /* CARD */
+  .card{background:var(--white);border:0.5px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color 0.15s,transform 0.15s;text-decoration:none;display:block;color:inherit;}
+  .card:hover{border-color:var(--gold);transform:translateY(-2px);}
+  .card-thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;}
+  .card-thumb.type-deck{background:#EEF2FF;}
+  .card-thumb.type-report{background:#F0FDF4;}
+  .card-thumb.type-sop{background:#FFF7ED;}
+  .card-thumb.type-strategy{background:#FDF2F8;}
+  .card-thumb.type-other{background:#F8F4EE;}
+  .card-type-badge{position:absolute;top:10px;right:10px;font-size:9px;padding:3px 8px;border-radius:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;}
+  .badge-deck{background:#EEF2FF;color:#4F46E5;}
+  .badge-report{background:#F0FDF4;color:#16A34A;}
+  .badge-sop{background:#FFF7ED;color:#EA580C;}
+  .badge-strategy{background:#FDF2F8;color:#C026D3;}
+  .badge-other{background:#F1F5F9;color:#64748B;}
+  .card-body{padding:1rem;}
+  .card-title{font-size:13px;font-weight:500;color:var(--dark);line-height:1.4;margin-bottom:4px;}
+  .card-meta{font-size:11px;color:var(--muted);}
+  .card-drive-label{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:10px;color:var(--gold);}
+
+  /* ADD CARD */
+  .card-add{background:transparent;border:0.5px dashed var(--border);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:2rem;cursor:pointer;transition:border-color 0.15s;}
+  .card-add:hover{border-color:var(--gold);background:var(--gold-pale);}
+  .card-add-icon{font-size:24px;color:var(--muted);}
+  .card-add-label{font-size:12px;color:var(--muted);}
+
+  /* MODAL */
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;z-index:200;padding:1rem;}
+  .modal-bg.hidden{display:none;}
+  .modal{background:var(--white);border-radius:16px;width:100%;max-width:480px;padding:1.75rem;}
+  .modal-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.25rem;}
+  .modal-title{font-size:15px;font-weight:500;}
+  .modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);line-height:1;}
+  .modal label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;margin-top:1rem;}
+  .modal input,.modal select,.modal textarea{width:100%;padding:8px 12px;border:0.5px solid var(--border);border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;background:var(--cream);color:var(--dark);outline:none;}
+  .modal input:focus,.modal select:focus,.modal textarea:focus{border-color:var(--gold);}
+  .modal textarea{resize:vertical;min-height:70px;}
+  .modal-actions{display:flex;gap:8px;margin-top:1.5rem;justify-content:flex-end;}
+  .btn-secondary{padding:8px 16px;border:0.5px solid var(--border);border-radius:20px;background:transparent;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;}
+  .btn-primary{padding:8px 18px;background:var(--gold);color:#fff;border:none;border-radius:20px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;}
+  .btn-primary:hover{background:#b5842e;}
+
+  /* CONTACT */
+  .contact-strip{background:var(--dark);color:var(--cream);padding:2.5rem;text-align:center;margin-top:3rem;}
+  .contact-strip p{font-size:12px;color:#888;margin-bottom:0.5rem;letter-spacing:2px;text-transform:uppercase;}
+  .contact-strip h3{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:1.25rem;}
+  .contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .contact-link{font-size:12px;padding:7px 16px;border:0.5px solid #444;border-radius:20px;color:var(--cream);text-decoration:none;}
+  .contact-link:hover{border-color:var(--gold);color:var(--gold);}
+
+  @media(max-width:600px){
+    nav{padding:1rem 1.25rem;}
+    .hero,.filter-bar,.grid-section{padding-left:1.25rem;padding-right:1.25rem;}
+    .connect-banner{margin-left:1.25rem;margin-right:1.25rem;}
+    .hero-title{font-size:30px;}
+    .hero-bar{gap:1.25rem;}
+    .grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Ananta <span>Abimanyu</span></div>
+  <div class="nav-links">
+    <a href="mailto:anantaabimanyu@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/ananta-abimanyu" target="_blank">LinkedIn</a>
+    <a href="https://www.instagram.com/anantaoyy/" target="_blank">Instagram</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Marketing Portfolio</p>
+  <h1 class="hero-title">Work that moves<br>people & brands.</h1>
+  <p class="hero-sub">A collection of decks, strategies, reports, and SOPs from my work in sales, marketing, and community building — at Granny's Nest, Bisa Academy, and beyond.</p>
+  <div class="hero-bar" id="hero-stats">
+    <div><div class="hero-stat-num" id="stat-total">—</div><div class="hero-stat-label">Documents</div></div>
+    <div><div class="hero-stat-num" id="stat-cat">—</div><div class="hero-stat-label">Categories</div></div>
+    <div><div class="hero-stat-num">2026</div><div class="hero-stat-label">Latest update</div></div>
+  </div>
+</div>
+
+<!-- Drive connect banner -->
+<div class="connect-banner" id="connect-banner">
+  <div class="connect-info">
+    <div class="connect-icon">
+      <svg viewBox="0 0 24 24"><path d="M4.433 22l-2.433-4.22L9.167 4h5.666L4.433 22zm6.434 0l2.433-4.22 7.167-4.14L17.567 18H8.433l.434-.22L6.433 22h4.434zm7.166-8.44L12.2 4h5l4.8 8.32-3.967 1.24z"/></svg>
+    </div>
+    <div class="connect-text">
+      <p>Link your Google Drive</p>
+      <span>Paste a Drive folder or file link to add your real documents.</span>
+    </div>
+  </div>
+  <button class="connect-btn" onclick="openAddModal()">+ Add from Drive</button>
+</div>
+
+<!-- Filter bar -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterCards(this,'all')">All</button>
+  <button class="filter-btn" onclick="filterCards(this,'deck')">Decks</button>
+  <button class="filter-btn" onclick="filterCards(this,'report')">Reports</button>
+  <button class="filter-btn" onclick="filterCards(this,'sop')">SOPs</button>
+  <button class="filter-btn" onclick="filterCards(this,'strategy')">Strategy</button>
+  <button class="filter-btn" onclick="filterCards(this,'other')">Other</button>
+</div>
+
+<!-- Grid -->
+<div class="grid-section">
+  <p class="grid-section-label" id="grid-label">All documents</p>
+  <div class="grid" id="card-grid">
+    <!-- Cards rendered by JS -->
+    <div class="card-add" onclick="openAddModal()">
+      <div class="card-add-icon">+</div>
+      <div class="card-add-label">Add document</div>
+    </div>
+  </div>
+</div>
+
+<!-- Add modal -->
+<div class="modal-bg hidden" id="modal-bg">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add a document</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <label>Document title</label>
+    <input type="text" id="inp-title" placeholder="e.g. Granny's Nest B2B Strategy Q2 2026">
+    <label>Google Drive link</label>
+    <input type="url" id="inp-url" placeholder="https://drive.google.com/file/d/...">
+    <label>Type</label>
+    <select id="inp-type">
+      <option value="deck">Deck / Presentation</option>
+      <option value="report">Report / Analysis</option>
+      <option value="sop">SOP / Guideline</option>
+      <option value="strategy">Strategy / Plan</option>
+      <option value="other">Other</option>
+    </select>
+    <label>Project / Context</label>
+    <input type="text" id="inp-project" placeholder="e.g. Granny's Nest · 2026">
+    <label>Short description (optional)</label>
+    <textarea id="inp-desc" placeholder="What does this document cover?"></textarea>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="addCard()">Add document</button>
+    </div>
+  </div>
+</div>
+
+<div class="contact-strip">
+  <p>Let's work together</p>
+  <h3>Ananta Abimanyu</h3>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:anantaabimanyu@gmail.com">anantaabimanyu@gmail.com</a>
+    <a class="contact-link" href="tel:+6281367769396">+62 813 6776 9396</a>
+    <a class="contact-link" href="https://linkedin.com/in/ananta-abimanyu" target="_blank">LinkedIn</a>
+    <a class="contact-link" href="https://www.instagram.com/anantaoyy/" target="_blank">@anantaoyy</a>
+  </div>
+</div>
+
+<script>
+const EMOJIS={deck:'📊',report:'📈',sop:'📋',strategy:'🗺️',other:'📄'};
+const LABELS={deck:'Deck',report:'Report',sop:'SOP',strategy:'Strategy',other:'Other'};
+const BADGE_CLASS={deck:'badge-deck',report:'badge-report',sop:'badge-sop',strategy:'badge-strategy',other:'badge-other'};
+const THUMB_CLASS={deck:'type-deck',report:'type-report',sop:'type-sop',strategy:'type-strategy',other:'type-other'};
+
+let cards=JSON.parse(localStorage.getItem('portfolio_cards')||'[]');
+let activeFilter='all';
+
+function saveCards(){localStorage.setItem('portfolio_cards',JSON.stringify(cards));}
+
+function renderCards(){
+  const grid=document.getElementById('card-grid');
+  const filtered=activeFilter==='all'?cards:cards.filter(c=>c.type===activeFilter);
+  grid.innerHTML='';
+  filtered.forEach((c,i)=>{
+    const realIndex=cards.indexOf(c);
+    const el=document.createElement('a');
+    el.className='card';
+    el.href=c.url||'#';
+    if(c.url)el.target='_blank';
+    el.innerHTML=`
+      <div class="card-thumb ${THUMB_CLASS[c.type]||'type-other'}">
+        <span style="font-size:40px">${EMOJIS[c.type]||'📄'}</span>
+        <span class="card-type-badge ${BADGE_CLASS[c.type]||'badge-other'}">${LABELS[c.type]||'File'}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${c.title}</div>
+        <div class="card-meta">${c.project||''}</div>
+        ${c.desc?`<div class="card-meta" style="margin-top:4px;font-size:11px">${c.desc}</div>`:''}
+        ${c.url?`<div class="card-drive-label">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M4.433 22l-2.433-4.22L9.167 4h5.666L4.433 22zm6.434 0l2.433-4.22 7.167-4.14L17.567 18H8.433l.434-.22L6.433 22h4.434zm7.166-8.44L12.2 4h5l4.8 8.32-3.967 1.24z"/></svg>
+          Open in Drive
+        </div>`:''}
+      </div>`;
+    el.addEventListener('contextmenu',e=>{e.preventDefault();if(confirm('Remove "'+c.title+'"?')){cards.splice(realIndex,1);saveCards();renderCards();}});
+    grid.appendChild(el);
+  });
+  const addBtn=document.createElement('div');
+  addBtn.className='card-add';
+  addBtn.onclick=openAddModal;
+  addBtn.innerHTML='<div class="card-add-icon">+</div><div class="card-add-label">Add document</div>';
+  grid.appendChild(addBtn);
+
+  // update stats
+  const cats=new Set(cards.map(c=>c.type));
+  document.getElementById('stat-total').textContent=cards.length||'—';
+  document.getElementById('stat-cat').textContent=cats.size||'—';
+  const label=activeFilter==='all'?`All documents (${filtered.length})`:`${LABELS[activeFilter]||activeFilter} (${filtered.length})`;
+  document.getElementById('grid-label').textContent=label;
+  if(cards.length>0)document.getElementById('connect-banner').classList.add('hidden');
+}
+
+function filterCards(btn,type){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter=type;
+  renderCards();
+}
+
+function openAddModal(){document.getElementById('modal-bg').classList.remove('hidden');}
+function closeModal(){
+  document.getElementById('modal-bg').classList.add('hidden');
+  ['inp-title','inp-url','inp-project','inp-desc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('inp-type').value='deck';
+}
+
+function addCard(){
+  const title=document.getElementById('inp-title').value.trim();
+  const url=document.getElementById('inp-url').value.trim();
+  const type=document.getElementById('inp-type').value;
+  const project=document.getElementById('inp-project').value.trim();
+  const desc=document.getElementById('inp-desc').value.trim();
+  if(!title){alert('Please enter a title.');return;}
+  cards.push({title,url,type,project,desc});
+  saveCards();
+  closeModal();
+  renderCards();
+}
+
+renderCards();
+</script>
+</body>
+</html>
